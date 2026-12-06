@@ -69,7 +69,7 @@ export const HappyCouple: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
-          <Medallion image="/sky/groom-sample.webp" alt="The groom" flower={1} />
+          <Medallion image="/co/WhatsApp%20Image%202026-12-06%20at%2008.03.27.jpeg" alt="The groom" flower={1} />
           <Person
             name={WEDDING.groomName}
             role="The Groom"
@@ -89,7 +89,7 @@ export const HappyCouple: React.FC = () => {
             role="The Bride"
             parents={<>Beloved daughter of<br /> {WEDDING.brideParents}</>}
           />
-          <Medallion image="/sky/bride-sample.webp" alt="The bride" flower={2} />
+          <Medallion image="/co/WhatsApp%20Image%202026-12-06%20at%2008.03.26.jpeg" alt="The bride" flower={2} />
         </motion.div>
       </div>
     </section>

@@ -5,8 +5,8 @@
 export const WEDDING = {
   brideName: 'Mayumi',
   groomName: 'Ishan',
-  brideParents: 'Mr. & Mrs. Ratnasiri Gamage',
-  groomParents: 'Mr. & Mrs. Madurajeewa Kankanamge',
+  brideParents: 'Mr. & Mrs. Rathnasiri Gamage',
+  groomParents: 'Mr. & Mrs. Madhurajeewa Kankanamge',
 
   // Friday, 29 January 2027 · 08:30 AM – 04:30 PM (Sri Lanka time)
   start: new Date('2027-01-29T08:30:00+05:30'),
@@ -30,8 +30,8 @@ export const WEDDING = {
 
   // Phone buttons under the RSVP heading. Leave tel empty to hide a button.
   contacts: [
-    { name: 'Ishan', display: '', tel: '' },
-    { name: 'Mayumi', display: '', tel: '' },
+    { name: 'Ishan', display: '071 663 4759', tel: '+94716634759' },
+    { name: 'Mayumi', display: '071 920 4795', tel: '+94719204795' },
   ],
 } as const;
 
