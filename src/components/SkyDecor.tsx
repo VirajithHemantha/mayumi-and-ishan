@@ -33,7 +33,7 @@ export const SkyOrnament: React.FC<{ label?: string; className?: string }> = ({ 
   <div className={`flex items-center justify-center gap-3 ${className}`}>
     <div className="w-12 md:w-24 h-[1px] bg-gradient-to-r from-transparent to-[#5b9bd5]" />
     {label ? (
-      <span className="text-[10px] md:text-xs text-[#2f6aa3] font-sans font-medium tracking-[0.35em] uppercase whitespace-nowrap">{label}</span>
+      <span className="text-[10px] md:text-xs text-[#a8822e] font-sans font-medium tracking-[0.35em] uppercase whitespace-nowrap">{label}</span>
     ) : (
       <span className="w-2 h-2 rotate-45 bg-gradient-to-br from-[#C9A54C] to-[#f3e2a9] shadow-[0_0_8px_rgba(201,165,76,0.6)]" />
     )}

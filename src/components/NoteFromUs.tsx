@@ -29,7 +29,7 @@ export const NoteFromUs: React.FC = () => {
             <div className="absolute inset-3 sm:inset-4 border border-[#5b9bd5]/30 rounded-t-[208px] rounded-b-[30px] pointer-events-none" />
 
             <div className="flex justify-center mb-6 mt-6">
-              <Heart className="w-6 h-6 text-[#5b9bd5] fill-[#5b9bd5]/20" strokeWidth={1.2} />
+              <Heart className="w-6 h-6 text-[#c9a54c] fill-[#5b9bd5]/20" strokeWidth={1.2} />
             </div>
 
             <SkyHeading as="h3" className="text-5xl md:text-7xl mb-8">Our Hearts Are Full</SkyHeading>
@@ -42,7 +42,7 @@ export const NoteFromUs: React.FC = () => {
             </p>
 
             <SkyOrnament className="mt-12" />
-            <p className="mt-6 text-[#2f6aa3] font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs">With love always</p>
+            <p className="mt-6 text-[#a8822e] font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs">With love always</p>
             <p className="font-names text-sky-shimmer text-5xl md:text-6xl mt-2">{WEDDING.brideName} &amp; {WEDDING.groomName}</p>
           </div>
         </motion.div>

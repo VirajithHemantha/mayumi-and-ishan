@@ -148,8 +148,8 @@ export const HeroContent: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.2 }}
           >
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#2f6aa3]">We cordially invite</p>
-            <p className="font-serif text-2xl sm:text-3xl text-[#1b3f66] my-1 break-words">{guestNameString}</p>
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#a8822e]">We cordially invite</p>
+            <p className="font-serif text-2xl sm:text-3xl text-[#7a5a1c] my-1 break-words">{guestNameString}</p>
             <p className="font-serif italic text-ink text-xs sm:text-sm">to celebrate our special day with us</p>
           </motion.div>
         )}
@@ -191,7 +191,7 @@ export const HeroContent: React.FC = () => {
 
           <div className="relative">
             <motion.p
-              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#2f6aa3] font-medium"
+              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#a8822e] font-medium"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.4 }}
@@ -240,12 +240,12 @@ export const HeroContent: React.FC = () => {
               transition={{ duration: 1, delay: 2.8 }}
             >
               <SkyOrnament />
-              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#1b3f66]">
+              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#7a5a1c]">
                 <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#5b9bd5]/50 py-1.5 w-20 sm:w-24">{WEDDING.weekday}</span>
                 <span className="flex flex-col items-center leading-none">
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#2f6aa3]">{WEDDING.month}</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#a8822e]">{WEDDING.month}</span>
                   <span className="text-4xl sm:text-5xl my-0.5">{WEDDING.day}</span>
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#2f6aa3]">{WEDDING.year}</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#a8822e]">{WEDDING.year}</span>
                 </span>
                 <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#5b9bd5]/50 py-1.5 w-20 sm:w-24">{WEDDING.startTime}</span>
               </div>
@@ -264,7 +264,7 @@ export const HeroContent: React.FC = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5, duration: 1 }}
       >
-        <div className="flex flex-col items-center animate-bounce text-[#1b3f66] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
+        <div className="flex flex-col items-center animate-bounce text-[#7a5a1c] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
           <p className="text-[10px] font-sans tracking-[0.25em] uppercase">Scroll</p>
           <ChevronDown className="h-4 w-4" />
         </div>

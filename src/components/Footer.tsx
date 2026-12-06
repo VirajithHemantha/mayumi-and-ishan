@@ -17,8 +17,8 @@ export const Footer: React.FC = () => {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <Heart className="h-7 w-7 text-[#8ec3ec]" strokeWidth={1.2} />
-              <span className="font-names text-5xl text-[#cfe5f7]">{WEDDING.brideName[0]} &amp; {WEDDING.groomName[0]}</span>
+              <Heart className="h-7 w-7 text-[#e8c766]" strokeWidth={1.2} />
+              <span className="font-names text-5xl text-[#f5e6b8]">{WEDDING.brideName[0]} &amp; {WEDDING.groomName[0]}</span>
             </div>
             <p className="text-white/70 leading-[1.8] font-serif tracking-wide text-sm md:text-base pr-4">
               Thank you for visiting our wedding website and being part of our love story. The honor of your presence would mean the world to us.
@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-sm font-sans font-semibold text-[#8ec3ec] uppercase tracking-[0.2em]">Quick Links</h3>
+            <h3 className="text-sm font-sans font-semibold text-[#e8c766] uppercase tracking-[0.2em]">Quick Links</h3>
             <div className="w-8 h-[1px] bg-[#8ec3ec]/50" />
             <ul className="space-y-4">
               {[
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
                 ['wishes', 'Wishes'],
               ].map(([id, label]) => (
                 <li key={id}>
-                  <button onClick={() => scrollToSection(id)} className="text-white/70 hover:text-[#8ec3ec] transition-colors tracking-[0.1em] text-sm uppercase">
+                  <button onClick={() => scrollToSection(id)} className="text-white/70 hover:text-[#f3dc98] transition-colors tracking-[0.1em] text-sm uppercase">
                     {label}
                   </button>
                 </li>
@@ -44,22 +44,22 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-sm font-sans font-semibold text-[#8ec3ec] uppercase tracking-[0.2em]">Wedding Details</h3>
+            <h3 className="text-sm font-sans font-semibold text-[#e8c766] uppercase tracking-[0.2em]">Wedding Details</h3>
             <div className="w-8 h-[1px] bg-[#8ec3ec]/50" />
             <div className="space-y-3 text-white/70 tracking-[0.1em] text-sm">
               <p>{WEDDING.dateLong}</p>
               <p>{WEDDING.venueName}, {WEDDING.venueCity}</p>
               <p>{WEDDING.startTime} – {WEDDING.endTime} · Poruwa {WEDDING.poruwaTime}</p>
-              <p className="text-[#cfe5f7] italic mt-4 font-serif tracking-widest text-xs">#{WEDDING.brideName}&amp;{WEDDING.groomName}{WEDDING.year}</p>
+              <p className="text-[#f5e6b8] italic mt-4 font-serif tracking-widest text-xs">#{WEDDING.brideName}&amp;{WEDDING.groomName}{WEDDING.year}</p>
             </div>
           </div>
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/10 text-center flex flex-col items-center">
-          <p className="text-[#8ec3ec]/80 text-[10px] md:text-xs tracking-[0.2em] uppercase">© {WEDDING.year} {WEDDING.brideName} &amp; {WEDDING.groomName}'s Wedding</p>
+          <p className="text-[#e8c766]/90 text-[10px] md:text-xs tracking-[0.2em] uppercase">© {WEDDING.year} {WEDDING.brideName} &amp; {WEDDING.groomName}'s Wedding</p>
           <p className="text-white/40 text-[10px] mt-4 tracking-[0.1em]">
             Want a beautiful wedding website like this? Create yours with{' '}
-            <a target="_blank" rel="noreferrer" className="text-[#8ec3ec] hover:text-white transition-colors underline underline-offset-2" href="https://wa.me/94707819074">
+            <a target="_blank" rel="noreferrer" className="text-[#e8c766] hover:text-white transition-colors underline underline-offset-2" href="https://wa.me/94707819074">
               invitemint
             </a>
           </p>

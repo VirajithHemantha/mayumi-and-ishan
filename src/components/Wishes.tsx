@@ -6,7 +6,7 @@ import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 import { WEDDING, getGuestFromUrl } from '../config';
 
 const fieldClass =
-  'w-full bg-white/80 text-[#1b3f66] border border-[#5b9bd5]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#5b9bd5]/40 focus:border-[#2f6aa3] outline-none transition-all placeholder:text-[#24476b]/40';
+  'w-full bg-white/80 text-[#7a5a1c] border border-[#5b9bd5]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#5b9bd5]/40 focus:border-[#2f6aa3] outline-none transition-all placeholder:text-[#a8822e]/50';
 
 // Wishes are delivered privately to the couple's Google Sheet; they are not shown on the site.
 export const Wishes: React.FC = () => {
@@ -134,7 +134,7 @@ export const Wishes: React.FC = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 disabled={isSubmitting}
               />
-              <span className="absolute bottom-3 right-4 text-[10px] text-[#24476b]/50">{message.length}/500</span>
+              <span className="absolute bottom-3 right-4 text-[10px] text-[#a8822e]/60">{message.length}/500</span>
             </div>
             {error && <p className="relative text-red-600 text-sm text-center">{error}</p>}
             <button

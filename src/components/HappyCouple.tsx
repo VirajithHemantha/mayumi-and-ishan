@@ -22,7 +22,7 @@ const Medallion: React.FC<{ image: string; alt: string; flower: 1 | 2 }> = ({ im
 
 const Person: React.FC<{ name: string; role: string; parents: React.ReactNode }> = ({ name, role, parents }) => (
   <div className="flex-1 min-w-0 w-full text-center">
-    <h3 className="font-serif text-[#1b3f66] text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] sm:tracking-[0.15em] uppercase break-words">{name}</h3>
+    <h3 className="font-serif text-[#7a5a1c] text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] sm:tracking-[0.15em] uppercase break-words">{name}</h3>
     <SkyOrnament label={role} className="my-4 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
     <p className="font-serif text-ink text-sm sm:text-base md:text-lg leading-relaxed italic px-2 sm:px-0">{parents}</p>
   </div>

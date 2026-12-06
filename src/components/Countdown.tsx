@@ -88,7 +88,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                   <AnimatePresence mode="popLayout">
                     <motion.span
                       key={item.value}
-                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#1b3f66]"
+                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#7a5a1c]"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                       initial={{ y: -30, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
@@ -100,7 +100,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                   </AnimatePresence>
                 </div>
                 <div className="w-6 sm:w-10 h-[1px] bg-[#C9A54C]/70 my-2" />
-                <div className="text-[9px] sm:text-xs text-[#2f6aa3] font-medium uppercase tracking-[0.2em]">{item.label}</div>
+                <div className="text-[9px] sm:text-xs text-[#a8822e] font-medium uppercase tracking-[0.2em]">{item.label}</div>
               </div>
             ))}
           </motion.div>

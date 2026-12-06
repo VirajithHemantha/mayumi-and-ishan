@@ -46,10 +46,10 @@ export const HomecomingDetails: React.FC = () => {
           <div className="absolute inset-3 border border-[#5b9bd5]/30 rounded-t-[188px] rounded-b-[30px] pointer-events-none" />
           <Bloom variant={2} className="w-24 -top-10 left-1/2 -translate-x-1/2" />
 
-          <CalendarHeart className="w-9 h-9 text-[#2f6aa3] mb-3" strokeWidth={1.2} />
-          <p className="text-[11px] md:text-xs text-[#5b9bd5] tracking-[0.4em] uppercase font-medium">{WEDDING.weekday}</p>
-          <p className="font-serif text-[#1b3f66] text-5xl md:text-6xl my-1">{WEDDING.day}</p>
-          <p className="text-sm md:text-base font-serif text-[#2f6aa3] tracking-[0.3em] uppercase mb-10">{WEDDING.month} {WEDDING.year}</p>
+          <CalendarHeart className="w-9 h-9 text-[#a8822e] mb-3" strokeWidth={1.2} />
+          <p className="text-[11px] md:text-xs text-[#c9a54c] tracking-[0.4em] uppercase font-medium">{WEDDING.weekday}</p>
+          <p className="font-serif text-[#7a5a1c] text-5xl md:text-6xl my-1">{WEDDING.day}</p>
+          <p className="text-sm md:text-base font-serif text-[#a8822e] tracking-[0.3em] uppercase mb-10">{WEDDING.month} {WEDDING.year}</p>
 
           <h3 className="font-script text-sky-shimmer text-4xl md:text-5xl mb-6">Wedding Timeline</h3>
 
@@ -65,19 +65,19 @@ export const HomecomingDetails: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
               >
                 <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#5b9bd5]/60 shadow flex items-center justify-center shrink-0">
-                  <Clock className="w-4 h-4 text-[#2f6aa3]" strokeWidth={1.5} />
+                  <Clock className="w-4 h-4 text-[#a8822e]" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 flex items-center justify-between gap-3 border-b border-[#5b9bd5]/25 pb-3">
                   <span className="font-sans text-xs md:text-sm tracking-[0.2em] uppercase text-ink text-left">{item.label}</span>
-                  <span className="font-serif text-[#1b3f66] text-lg md:text-xl whitespace-nowrap">{item.time}</span>
+                  <span className="font-serif text-[#7a5a1c] text-lg md:text-xl whitespace-nowrap">{item.time}</span>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <MapPin className="w-7 h-7 text-[#2f6aa3] mb-2" strokeWidth={1.2} />
-          <p className="text-xl md:text-2xl font-serif text-[#1b3f66]">{WEDDING.venueName}</p>
-          <p className="text-[11px] md:text-sm text-[#2f6aa3] tracking-[0.25em] uppercase mt-1 mb-5">{WEDDING.venueCity}</p>
+          <MapPin className="w-7 h-7 text-[#a8822e] mb-2" strokeWidth={1.2} />
+          <p className="text-xl md:text-2xl font-serif text-[#7a5a1c]">{WEDDING.venueName}</p>
+          <p className="text-[11px] md:text-sm text-[#a8822e] tracking-[0.25em] uppercase mt-1 mb-5">{WEDDING.venueCity}</p>
           <a
             href={WEDDING.mapsUrl}
             target="_blank"
