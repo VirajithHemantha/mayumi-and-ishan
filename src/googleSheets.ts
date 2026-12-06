@@ -7,7 +7,8 @@ type SheetPayload = Record<string, string | number>;
  * Deploy google-apps-script/code.gs, then either paste the URL below
  * or set VITE_GOOGLE_SCRIPT_URL in .env / Vercel environment variables.
  */
-const FALLBACK_SCRIPT_URL = '';
+const FALLBACK_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwrFHgPkEL4c8Nt92aBTcq5D0JGZtnxYwBtZRKQTzRcIL7sIm9DE3vMveI8VaDLWyOblw/exec';
 
 const GOOGLE_SCRIPT_URL: string =
   ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_GOOGLE_SCRIPT_URL || '').trim() ||
