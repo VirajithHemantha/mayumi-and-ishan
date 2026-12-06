@@ -8,7 +8,7 @@
 
   --color-brand-gold: #D4AF37; /* Champagne Gold */
   --color-brand-gold-light: #F3E5AB;
-  --color-brand-gold-deep: #A07A2C;
+  --color-brand-gold-deep: #2F6AA3;
   
   --color-brand-primary: #000000;
   --color-brand-primary-light: #999999;
@@ -16,7 +16,7 @@
   --color-brand-primary-muted: #666666;
   
   --color-brand-champagne: #F7E7CE; /* Champagne Gold / Ivory blend */
-  --color-brand-ivory: #FFFCF5; /* Ivory */
+  --color-brand-ivory: #EAF4FC; /* Ivory */
   --color-brand-pink: #000000;
   --color-brand-white: #FFFFFF;
   --color-brand-accent: #333333;
@@ -47,6 +47,7 @@
 @layer base {
   body {
     @apply font-sans bg-brand-ivory text-stone-800 antialiased;
+    background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
   }
 
   h1,
@@ -60,7 +61,7 @@
 }
 
 @layer utilities {
-  /* ---------- Gold & White rose theme ---------- */
+  /* ---------- Sky Blue theme ---------- */
   .font-script {
     font-family: 'Great Vibes', cursive;
   }
@@ -70,15 +71,15 @@
     font-family: 'Alex Brush', cursive;
   }
 
-  /* Animated antique-gold shimmer for script headings */
-  .text-gold-shimmer {
-    background-image: linear-gradient(110deg, #7a5a1c 0%, #b8913a 28%, #f3dc98 50%, #b8913a 72%, #7a5a1c 100%);
+  /* Animated navy → sky → navy shimmer for script headings */
+  .text-sky-shimmer {
+    background-image: linear-gradient(110deg, #1b3f66 0%, #2f6aa3 30%, #8ec3ec 50%, #2f6aa3 70%, #1b3f66 100%);
     background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gold-shimmer 7s ease-in-out infinite;
-    filter: drop-shadow(0 2px 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 1px rgba(122, 90, 28, 0.15));
+    animation: sky-shimmer 7s ease-in-out infinite;
+    filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.8));
     /* Script swashes overflow the glyph box; background-clip:text only paints
        inside the padding box, so give the flourishes room or they get sliced. */
     padding: 0.12em 0.3em;
@@ -87,52 +88,34 @@
   }
 
   .text-ink {
-    color: #5a4520;
+    color: #24476b;
   }
 
-  /* Soft ivory card with a hairline gold edge */
-  .glass-gold {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 238, 0.82));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    box-shadow: 0 25px 60px -20px rgba(122, 90, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 1);
+  .glass-sky {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(234, 244, 252, 0.6));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 25px 60px -15px rgba(31, 78, 121, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
-  .gold-divider {
+  .sky-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, #c9a54c, transparent);
+    background: linear-gradient(90deg, transparent, #5b9bd5, transparent);
   }
 
-  .btn-gold {
-    background: linear-gradient(135deg, #a07a2c, #d9b864 45%, #f3dc98 55%, #a07a2c);
-    background-size: 220% 100%;
+  .btn-sky {
+    background: linear-gradient(135deg, #2f6aa3, #5b9bd5 50%, #2f6aa3);
+    background-size: 200% 100%;
     color: #fff;
-    text-shadow: 0 1px 2px rgba(90, 64, 16, 0.45);
-    box-shadow: 0 12px 30px -10px rgba(160, 122, 44, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 0 12px 30px -8px rgba(47, 106, 163, 0.6);
     transition: background-position 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .btn-gold:hover {
+  .btn-sky:hover {
     background-position: 100% 0;
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px -12px rgba(160, 122, 44, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  }
-
-  /* Section backgrounds: warm white with faint gold dust */
-  .bg-ivory {
-    background-color: #fffcf5;
-    background-image:
-      url('/roses/gold-dust.svg'),
-      radial-gradient(ellipse at top, rgba(243, 220, 152, 0.28), transparent 60%),
-      radial-gradient(ellipse at bottom, rgba(243, 220, 152, 0.22), transparent 60%);
-  }
-
-  .bg-champagne {
-    background-color: #fbf5e7;
-    background-image:
-      url('/roses/gold-dust.svg'),
-      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9), transparent 70%);
+    box-shadow: 0 18px 40px -10px rgba(47, 106, 163, 0.7);
   }
 
   .animate-slow-spin {
@@ -185,14 +168,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d9bd7a;
+  background: #8ec3ec;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a07a2c;
+  background: #2f6aa3;
 }
-@keyframes gold-shimmer {
+@keyframes sky-shimmer {
   0%, 100% { background-position: 100% 0; }
   50% { background-position: 0% 0; }
 }
@@ -207,7 +190,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .text-gold-shimmer, .animate-slow-spin, .animate-sway { animation: none; }
+  .text-sky-shimmer, .animate-slow-spin, .animate-sway { animation: none; }
 }
 
 /* Hero garland: gentle breeze sway from the top edge */

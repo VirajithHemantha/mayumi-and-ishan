@@ -1,18 +1,18 @@
 import React, { useMemo, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-import { GoldOrnament } from './Decor';
+import { SkyOrnament } from './SkyDecor';
 import { WEDDING, getGuestFromUrl } from '../config';
 
 /**
- * Hero in layers:
- *  - warm ivory base with gold dust
- *  - hanging rose garland (top) that drops in and sways
- *  - bed of roses (bottom) that rises up
- * The rose strips tile seamlessly at any screen width.
+ * Hero built from layers of the "download (7)" watercolour:
+ *  - cloud sky as the base
+ *  - hanging garland (top) that drops in and sways
+ *  - flower meadow (bottom) that rises up
+ * Strips are mirror-tiled so they repeat seamlessly at any screen width.
  */
 const stripStyle = (src: string, fade: 'down' | 'up'): React.CSSProperties => {
-  const mask = `linear-gradient(to ${fade === 'down' ? 'bottom' : 'top'}, #000 85%, transparent 100%)`;
+  const mask = `linear-gradient(to ${fade === 'down' ? 'bottom' : 'top'}, #000 62%, transparent 100%)`;
   return {
     backgroundImage: `url('${src}')`,
     backgroundRepeat: 'repeat-x',
@@ -33,7 +33,7 @@ const ArchFrame: React.FC = () => (
     <motion.path
       d="M2,99 L2,30 A48,29 0 0 1 98,30 L98,99 Z"
       fill="none"
-      stroke="#c9a54c"
+      stroke="#5b9bd5"
       strokeWidth="1.2"
       vectorEffect="non-scaling-stroke"
       initial={{ pathLength: 0, opacity: 0 }}
@@ -72,7 +72,7 @@ const Sparkles: React.FC = () => {
       {dots.map((d) => (
         <motion.span
           key={d.id}
-          className="absolute rounded-full bg-[#f3dc98] shadow-[0_0_10px_3px_rgba(212,175,55,0.65)]"
+          className="absolute rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,255,255,0.9)]"
           style={{ left: `${d.left}%`, top: `${d.top}%`, width: d.size, height: d.size }}
           animate={{ opacity: [0, 1, 0], scale: [0.4, 1.2, 0.4] }}
           transition={{ duration: d.duration, delay: d.delay, repeat: Infinity, ease: 'easeInOut' }}
@@ -97,16 +97,17 @@ export const HeroContent: React.FC = () => {
     <section
       ref={ref}
       aria-label="Hero"
-      className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-[#fffcf5]"
+      className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-[#e6f1fb]"
     >
-      {/* Ivory base */}
+      {/* Sky base */}
       <motion.div
-        className="absolute inset-0 z-0 bg-ivory"
+        className="absolute inset-0 z-0"
+        style={{ backgroundImage: "url('/sky/hero-clouds.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
         initial={{ scale: 1.15 }}
         animate={{ scale: 1 }}
         transition={{ duration: 8, ease: 'easeOut' }}
       />
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.95)_0%,rgba(255,250,235,0.5)_45%,rgba(243,220,152,0.25)_100%)]" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0.3)_45%,transparent_75%)]" />
 
       <Sparkles />
 
@@ -118,8 +119,8 @@ export const HeroContent: React.FC = () => {
           transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <div
-            className="h-[13vh] sm:h-[17vh] md:h-[21vh] origin-top animate-garland-sway -mx-4"
-            style={stripStyle('/roses/rose-garland.svg', 'down')}
+            className="h-[17vh] sm:h-[22vh] md:h-[28vh] origin-top animate-garland-sway -mx-4"
+            style={stripStyle('/sky/hero-garland.jpg', 'down')}
           />
         </motion.div>
       </motion.div>
@@ -127,8 +128,8 @@ export const HeroContent: React.FC = () => {
       {/* Rising meadow */}
       <motion.div className="absolute bottom-0 inset-x-0 z-20 pointer-events-none" style={{ y: meadowY }}>
         <motion.div
-          className="h-[13vh] sm:h-[17vh] md:h-[22vh] origin-bottom"
-          style={stripStyle('/roses/rose-bed.svg', 'up')}
+          className="h-[17vh] sm:h-[22vh] md:h-[30vh] origin-bottom"
+          style={stripStyle('/sky/hero-meadow-strip.jpg', 'up')}
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 2.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -142,13 +143,13 @@ export const HeroContent: React.FC = () => {
       >
         {guestNameString && (
           <motion.div
-            className="relative z-30 flex flex-col items-center mb-8 glass-gold px-6 sm:px-9 py-4 rounded-2xl text-center max-w-[22rem] sm:max-w-md"
+            className="relative z-30 flex flex-col items-center mb-8 glass-sky px-6 sm:px-9 py-4 rounded-2xl text-center max-w-[22rem] sm:max-w-md"
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.2 }}
           >
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#a07a2c]">We cordially invite</p>
-            <p className="font-serif text-2xl sm:text-3xl text-[#4a3812] my-1 break-words">{guestNameString}</p>
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#2f6aa3]">We cordially invite</p>
+            <p className="font-serif text-2xl sm:text-3xl text-[#1b3f66] my-1 break-words">{guestNameString}</p>
             <p className="font-serif italic text-ink text-xs sm:text-sm">to celebrate our special day with us</p>
           </motion.div>
         )}
@@ -157,12 +158,12 @@ export const HeroContent: React.FC = () => {
           {/* Soft rotating halo of light behind the arch */}
           <div
             className="absolute -inset-16 sm:-inset-24 -z-10 rounded-full opacity-70 blur-2xl animate-slow-spin pointer-events-none"
-            style={{ background: 'conic-gradient(from 0deg, rgba(232,212,154,0.0), rgba(232,212,154,0.55), rgba(255,255,255,0.0), rgba(201,165,76,0.35), rgba(232,212,154,0.0), rgba(232,212,154,0.5), rgba(232,212,154,0.0))' }}
+            style={{ background: 'conic-gradient(from 0deg, rgba(142,195,236,0.0), rgba(142,195,236,0.55), rgba(255,255,255,0.0), rgba(201,165,76,0.35), rgba(142,195,236,0.0), rgba(142,195,236,0.5), rgba(142,195,236,0.0))' }}
             aria-hidden="true"
           />
           {/* Frosted glass arch body */}
           <motion.div
-            className="absolute inset-0 bg-white/75 backdrop-blur-md shadow-[0_30px_70px_-20px_rgba(110,84,30,0.45)]"
+            className="absolute inset-0 bg-white/45 backdrop-blur-md shadow-[0_30px_70px_-20px_rgba(31,78,121,0.45)]"
             style={{ borderRadius: '50% 50% 0 0 / 29% 29% 0 0' }}
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -179,18 +180,18 @@ export const HeroContent: React.FC = () => {
             transition={{ duration: 1.4, delay: 2.6, type: 'spring', bounce: 0.35 }}
             aria-hidden="true"
           >
-            <img src="/roses/rose-gold.svg" alt="" className="w-12 sm:w-16 -mr-4 rotate-[-25deg] drop-shadow-md" />
-            <img src="/roses/rose-white.svg" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-slow-spin drop-shadow-lg" />
-            <img src="/roses/rose-blush.svg" alt="" className="w-12 sm:w-16 -ml-4 rotate-[25deg] drop-shadow-md" />
+            <img src="/sky/flower-2.png" alt="" className="w-11 sm:w-14 -mr-3 rotate-[-25deg] drop-shadow-md" />
+            <img src="/sky/flower-1.png" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-slow-spin drop-shadow-lg" />
+            <img src="/sky/flower-2.png" alt="" className="w-11 sm:w-14 -ml-3 rotate-[25deg] drop-shadow-md" />
           </motion.div>
 
           {/* Blooms at the arch base corners */}
-          <img src="/roses/rose-white.svg" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
-          <img src="/roses/rose-gold.svg" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
+          <img src="/sky/flower-1.png" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
+          <img src="/sky/flower-2.png" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
 
           <div className="relative">
             <motion.p
-              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#a07a2c] font-medium"
+              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#2f6aa3] font-medium"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.4 }}
@@ -208,7 +209,7 @@ export const HeroContent: React.FC = () => {
 
             <div className="my-3 sm:my-5 flex flex-col items-center">
               <motion.h1
-                className="font-names text-gold-shimmer text-[3.6rem] sm:text-7xl md:text-8xl leading-[1.15]"
+                className="font-names text-sky-shimmer text-[3.6rem] sm:text-7xl md:text-8xl leading-[1.15]"
                 initial={{ opacity: 0, x: -40, filter: 'blur(8px)' }}
                 animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 1.6, delay: 1.8, ease: 'easeOut' }}
@@ -224,7 +225,7 @@ export const HeroContent: React.FC = () => {
                 &amp;
               </motion.span>
               <motion.h1
-                className="font-names text-gold-shimmer text-[3.6rem] sm:text-7xl md:text-8xl leading-[1.15]"
+                className="font-names text-sky-shimmer text-[3.6rem] sm:text-7xl md:text-8xl leading-[1.15]"
                 initial={{ opacity: 0, x: 40, filter: 'blur(8px)' }}
                 animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 1.6, delay: 2.1, ease: 'easeOut' }}
@@ -238,15 +239,15 @@ export const HeroContent: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 2.8 }}
             >
-              <GoldOrnament />
-              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#4a3812]">
-                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#c9a54c]/50 py-1.5 w-20 sm:w-24">{WEDDING.weekday}</span>
+              <SkyOrnament />
+              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#1b3f66]">
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#5b9bd5]/50 py-1.5 w-20 sm:w-24">{WEDDING.weekday}</span>
                 <span className="flex flex-col items-center leading-none">
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#a07a2c]">{WEDDING.month}</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#2f6aa3]">{WEDDING.month}</span>
                   <span className="text-4xl sm:text-5xl my-0.5">{WEDDING.day}</span>
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#a07a2c]">{WEDDING.year}</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#2f6aa3]">{WEDDING.year}</span>
                 </span>
-                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#c9a54c]/50 py-1.5 w-20 sm:w-24">{WEDDING.startTime}</span>
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#5b9bd5]/50 py-1.5 w-20 sm:w-24">{WEDDING.startTime}</span>
               </div>
               <p className="mt-5 text-[10px] sm:text-xs tracking-[0.3em] uppercase text-ink leading-relaxed">
                 {WEDDING.venueName}<br />{WEDDING.venueCity}
@@ -263,7 +264,7 @@ export const HeroContent: React.FC = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5, duration: 1 }}
       >
-        <div className="flex flex-col items-center animate-bounce text-[#4a3812] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
+        <div className="flex flex-col items-center animate-bounce text-[#1b3f66] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
           <p className="text-[10px] font-sans tracking-[0.25em] uppercase">Scroll</p>
           <ChevronDown className="h-4 w-4" />
         </div>
