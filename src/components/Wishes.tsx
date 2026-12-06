@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Heart, Send } from 'lucide-react';
 import { submitToGoogleSheet } from '../googleSheets';
-import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
+import { Bloom, GoldHeading, GoldOrnament, RoseStrip } from './Decor';
 import { WEDDING, getGuestFromUrl } from '../config';
 
 const fieldClass =
-  'w-full bg-white/80 text-[#1b3f66] border border-[#5b9bd5]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#5b9bd5]/40 focus:border-[#2f6aa3] outline-none transition-all placeholder:text-[#24476b]/40';
+  'w-full bg-white/80 text-[#4a3812] border border-[#c9a54c]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#c9a54c]/40 focus:border-[#a07a2c] outline-none transition-all placeholder:text-[#5a4520]/40';
 
 // Wishes are delivered privately to the couple's Google Sheet; they are not shown on the site.
 export const Wishes: React.FC = () => {
@@ -49,46 +49,13 @@ export const Wishes: React.FC = () => {
     <section
       id="wishes"
       aria-label="Wishes"
-      className="w-full pt-36 pb-44 sm:pt-44 sm:pb-56 md:pt-52 md:pb-64 relative overflow-hidden bg-[#e3eff9]"
-      style={{ backgroundImage: `url('/sky/hero-clouds.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      className="w-full pt-36 pb-40 sm:pt-44 sm:pb-48 md:pt-52 md:pb-56 relative overflow-hidden bg-ivory"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7)_0%,rgba(255,255,255,0.2)_60%,transparent_85%)]" />
-
-      {/* Hanging garland (top) & flower meadow (bottom) framing the wall of wishes */}
-      <motion.div
-        className="absolute top-0 inset-x-0 h-40 sm:h-56 md:h-64 pointer-events-none"
-        style={{
-          backgroundImage: "url('/sky/hero-garland.jpg')",
-          backgroundRepeat: 'repeat-x',
-          backgroundSize: 'auto 100%',
-          backgroundPosition: 'center top',
-          maskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
-        }}
-        initial={{ opacity: 0, y: -40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="absolute bottom-0 inset-x-0 h-40 sm:h-56 md:h-64 pointer-events-none"
-        style={{
-          backgroundImage: "url('/sky/hero-meadow-strip.jpg')",
-          backgroundRepeat: 'repeat-x',
-          backgroundSize: 'auto 100%',
-          backgroundPosition: 'center bottom',
-          maskImage: 'linear-gradient(to top, #000 55%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to top, #000 55%, transparent 100%)',
-        }}
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-        aria-hidden="true"
-      />
-      <Bloom variant={1} spin className="w-24 md:w-36 top-1/3 -left-10 opacity-80" />
-      <Bloom variant={2} spin className="w-24 md:w-32 top-2/3 -right-10 opacity-80" delay={0.3} />
+      {/* Rose garland (top) & bed of roses (bottom) framing the wishes */}
+      <RoseStrip kind="garland" className="h-24 sm:h-32 md:h-40 animate-garland-sway origin-top" />
+      <RoseStrip kind="bed" className="h-28 sm:h-36 md:h-44" />
+      <Bloom variant={2} spin className="w-20 md:w-28 top-1/3 -left-8 opacity-80" />
+      <Bloom variant={3} spin className="w-20 md:w-28 top-2/3 -right-8 opacity-80" delay={0.3} />
 
       <div className="container px-4 md:px-6 mx-auto relative z-10">
         <motion.div
@@ -98,8 +65,8 @@ export const Wishes: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <SkyHeading className="text-6xl md:text-8xl">Wishes</SkyHeading>
-          <SkyOrnament label="For the happy couple" className="mt-2 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
+          <GoldHeading className="text-6xl md:text-8xl">Wishes</GoldHeading>
+          <GoldOrnament label="For the happy couple" className="mt-2 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
           <p className="text-sm md:text-base text-ink font-serif italic mt-6 max-w-xl px-2 leading-relaxed">
             Leave a blessing, a memory or a few kind words for {WEDDING.brideName} &amp; {WEDDING.groomName} as they begin their forever. Your wish will be shared privately with the couple.
           </p>
@@ -113,8 +80,8 @@ export const Wishes: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.15 }}
         >
-          <form onSubmit={handleSubmit} className="relative glass-sky rounded-[32px] p-6 sm:p-10 space-y-5">
-            <div className="absolute inset-3 border border-[#5b9bd5]/25 rounded-[24px] pointer-events-none" />
+          <form onSubmit={handleSubmit} className="relative glass-gold rounded-[32px] p-6 sm:p-10 space-y-5">
+            <div className="absolute inset-3 border border-[#c9a54c]/25 rounded-[24px] pointer-events-none" />
             <input
               type="text"
               placeholder="Your name"
@@ -134,13 +101,13 @@ export const Wishes: React.FC = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 disabled={isSubmitting}
               />
-              <span className="absolute bottom-3 right-4 text-[10px] text-[#24476b]/50">{message.length}/500</span>
+              <span className="absolute bottom-3 right-4 text-[10px] text-[#5a4520]/50">{message.length}/500</span>
             </div>
             {error && <p className="relative text-red-600 text-sm text-center">{error}</p>}
             <button
               type="submit"
               disabled={isSubmitting}
-              className="relative btn-sky w-full rounded-full py-4 flex items-center justify-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] disabled:opacity-50"
+              className="relative btn-gold w-full rounded-full py-4 flex items-center justify-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] disabled:opacity-50"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (

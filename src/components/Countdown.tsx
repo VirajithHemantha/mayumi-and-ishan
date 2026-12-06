@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { differenceInDays, differenceInHours, differenceInMinutes, differenceInSeconds } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
-import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
+import { GoldHeading, GoldOrnament, RoseCorner, RoseStrip } from './Decor';
 
 interface CountdownProps {
   targetDate: Date;
@@ -34,30 +34,14 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
 
   return (
     <section
-      className="w-full pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-[#eef5fc]"
-      style={{ backgroundImage: 'url("/sky/bow-sky.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      className="w-full pt-10 pb-36 sm:pb-44 md:pb-52 overflow-hidden relative bg-champagne"
     >
-      {/* Watercolour meadow (from "download (8)"), mirror-tiled along the bottom */}
-      <motion.div
-        className="absolute bottom-0 inset-x-0 h-40 sm:h-52 md:h-64 pointer-events-none mix-blend-multiply"
-        style={{
-          backgroundImage: "url('/sky/bow-meadow-strip.jpg')",
-          backgroundRepeat: 'repeat-x',
-          backgroundSize: 'auto 100%',
-          backgroundPosition: 'center bottom',
-          maskImage: 'linear-gradient(to top, #000 60%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to top, #000 60%, transparent 100%)',
-        }}
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-        aria-hidden="true"
-      />
+      {/* Bed of roses along the bottom */}
+      <RoseStrip kind="bed" className="h-28 sm:h-36 md:h-44" />
 
       {/* Top corner blooms */}
-      <Bloom variant={1} className="w-28 sm:w-36 md:w-48 -top-6 -left-8 md:-top-8 md:-left-10 z-20" />
-      <Bloom variant={2} className="w-24 sm:w-32 md:w-44 -top-6 -right-8 md:-top-8 md:-right-10 z-20" delay={0.3} />
+      <RoseCorner corner="top-left" />
+      <RoseCorner corner="top-right" delay={0.3} />
 
       <div className="container px-4 md:px-6 mx-auto relative z-10">
         <div className="flex flex-col items-center text-center pt-20 md:pt-28">
@@ -67,8 +51,8 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <SkyHeading className="text-6xl md:text-8xl">Forever Begins In</SkyHeading>
-            <SkyOrnament label="A grace-filled occasion" className="mt-4" />
+            <GoldHeading className="text-6xl md:text-8xl">Forever Begins In</GoldHeading>
+            <GoldOrnament label="A grace-filled occasion" className="mt-4" />
           </motion.div>
 
           <motion.div
@@ -81,14 +65,14 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
             {items.map((item) => (
               <div
                 key={item.label}
-                className="glass-sky flex flex-col items-center justify-center aspect-[3/4] rounded-t-full rounded-b-[28px] relative overflow-hidden"
+                className="glass-gold flex flex-col items-center justify-center aspect-[3/4] rounded-t-full rounded-b-[28px] relative overflow-hidden"
               >
-                <div className="absolute inset-1.5 rounded-t-full rounded-b-[24px] border border-[#5b9bd5]/30 pointer-events-none" />
+                <div className="absolute inset-1.5 rounded-t-full rounded-b-[24px] border border-[#c9a54c]/30 pointer-events-none" />
                 <div className="relative h-10 sm:h-16 md:h-20 overflow-hidden flex items-center">
                   <AnimatePresence mode="popLayout">
                     <motion.span
                       key={item.value}
-                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#1b3f66]"
+                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#4a3812]"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                       initial={{ y: -30, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
@@ -100,7 +84,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                   </AnimatePresence>
                 </div>
                 <div className="w-6 sm:w-10 h-[1px] bg-[#C9A54C]/70 my-2" />
-                <div className="text-[9px] sm:text-xs text-[#2f6aa3] font-medium uppercase tracking-[0.2em]">{item.label}</div>
+                <div className="text-[9px] sm:text-xs text-[#a07a2c] font-medium uppercase tracking-[0.2em]">{item.label}</div>
               </div>
             ))}
           </motion.div>
