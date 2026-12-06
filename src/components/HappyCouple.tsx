@@ -12,7 +12,7 @@ const Medallion: React.FC<{ image: string; alt: string; flower: 1 | 2 }> = ({ im
       <div className="absolute inset-1.5 rounded-[50%] border border-white/70 pointer-events-none" />
     </div>
     <img
-      src={`/sky/flower-${flower}.png`}
+      src={`/sky/rose-${flower}.webp`}
       alt=""
       aria-hidden="true"
       className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-16 sm:w-20 animate-sway drop-shadow-lg"

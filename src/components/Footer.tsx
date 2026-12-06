@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
     <footer className="w-full py-16 bg-gradient-to-b from-[#1b3f66] to-[#0f2742] text-white relative overflow-hidden">
       <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#8ec3ec] to-transparent" />
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-2xl h-48 bg-[#5b9bd5]/25 blur-[100px] rounded-full pointer-events-none" />
-      <img src="/sky/flower-2.png" alt="" aria-hidden="true" className="absolute -right-10 -bottom-10 w-40 opacity-30 animate-slow-spin pointer-events-none" />
+      <img src="/sky/rose-2.webp" alt="" aria-hidden="true" className="absolute -right-10 -bottom-10 w-40 opacity-30 animate-sway pointer-events-none" />
 
       <div className="container px-4 md:px-6 mx-auto relative z-10">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">

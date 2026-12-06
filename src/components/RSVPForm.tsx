@@ -86,10 +86,10 @@ export const RSVPForm: React.FC = () => {
           {/* Elegant RSVP monogram: script "Please", spaced serif capitals with gold diamonds, script "kindly respond" */}
           <div className="relative flex flex-col items-center">
             <motion.img
-              src="/sky/flower-1.png"
+              src="/sky/rose-1.webp"
               alt=""
               aria-hidden="true"
-              className="w-14 md:w-16 mb-1 drop-shadow-md animate-slow-spin"
+              className="w-14 md:w-16 mb-1 drop-shadow-md animate-sway"
               initial={{ opacity: 0, scale: 0.4 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
-/** Soft blue bloom that fades in and sways gently — used as section ornaments. */
+/** White & gold rose bouquet that fades in and sways gently — used as section ornaments. */
 export const Bloom: React.FC<{
   className?: string;
   variant?: 1 | 2;
@@ -9,11 +9,11 @@ export const Bloom: React.FC<{
   delay?: number;
 }> = ({ className = '', variant = 1, spin = false, delay = 0 }) => (
   <motion.img
-    src={`/sky/flower-${variant}.png`}
+    src={`/sky/rose-${variant}.webp`}
     alt=""
     aria-hidden="true"
     loading="lazy"
-    className={`absolute pointer-events-none select-none drop-shadow-[0_10px_20px_rgba(47,106,163,0.25)] ${spin ? 'animate-slow-spin' : 'animate-sway'} ${className}`}
+    className={`absolute pointer-events-none select-none drop-shadow-[0_10px_20px_rgba(47,106,163,0.25)] animate-sway ${className}`}
     initial={{ opacity: 0, scale: 0.6 }}
     whileInView={{ opacity: 1, scale: 1 }}
     viewport={{ once: true }}

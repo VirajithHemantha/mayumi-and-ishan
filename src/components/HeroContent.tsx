@@ -180,14 +180,14 @@ export const HeroContent: React.FC = () => {
             transition={{ duration: 1.4, delay: 2.6, type: 'spring', bounce: 0.35 }}
             aria-hidden="true"
           >
-            <img src="/sky/flower-2.png" alt="" className="w-11 sm:w-14 -mr-3 rotate-[-25deg] drop-shadow-md" />
-            <img src="/sky/flower-1.png" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-slow-spin drop-shadow-lg" />
-            <img src="/sky/flower-2.png" alt="" className="w-11 sm:w-14 -ml-3 rotate-[25deg] drop-shadow-md" />
+            <img src="/sky/rose-2.webp" alt="" className="w-11 sm:w-14 -mr-3 rotate-[-25deg] drop-shadow-md" />
+            <img src="/sky/rose-1.webp" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-sway drop-shadow-lg" />
+            <img src="/sky/rose-2.webp" alt="" className="w-11 sm:w-14 -ml-3 rotate-[25deg] drop-shadow-md" />
           </motion.div>
 
           {/* Blooms at the arch base corners */}
-          <img src="/sky/flower-1.png" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
-          <img src="/sky/flower-2.png" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
+          <img src="/sky/rose-1.webp" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
+          <img src="/sky/rose-2.webp" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
 
           <div className="relative">
             <motion.p
